@@ -119,6 +119,8 @@ class FoundationStack(Stack):
             self,
             "Web",
             domain_names=[config["domain"]],
+            # CloudFront無料プランに紐づくWAFです。外すとデプロイに失敗します。
+            web_acl_id=f"arn:aws:wafv2:us-east-1:{self.account}:global/webacl/CreatedByCloudFront-30bb442b/ecbd418f-cf43-4692-b9a5-19368f7d0f6e",
             certificate=acm.Certificate.from_certificate_arn(self, "Certificate", config["certificate_arn"]),
             default_root_object="index.html",
             minimum_protocol_version=cloudfront.SecurityPolicyProtocol.TLS_V1_2_2021,
