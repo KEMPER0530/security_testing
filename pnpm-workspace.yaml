@@ -1,7 +1,14 @@
 packages:
   - apps/*
   - packages/*
+minimumReleaseAgeExclude:
+  - '@isaacs/nonrecursive-glob-match@1.1.10'
+  - minimatch@11.0.22
 onlyBuiltDependencies:
   - esbuild
 overrides:
-  minimatch: 11.0.1
+  minimatch: 11.0.22
+  cross-spawn: 7.1.2
+  parse5: 8.1.1
+  fast-xml-parser: 5.12.1
+  semver@7: 7.8.6

@@ -134,4 +134,6 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm audit --audit-level=moderate
       - name: Audit Python dependencies (locked application and development environment)
-        run: uvx --python 3.13 --from pip-audit==2.10.1 pip-audit --path .venv/lib/python3.13/site-packages --timeout 20
+        # pillow 13.0.0 の CVE-2026-137940 (ImageMath) は修正版が未公開のため、この1件だけ除外する。
+        # ImageMath は未使用。pillow の修正版が出たら更新して除外を外すこと。
+        run: uvx --python 3.13 --from pip-audit==2.10.1 pip-audit --path .venv/lib/python3.13/site-packages --timeout 20 --ignore-vuln CVE-2026-137940
